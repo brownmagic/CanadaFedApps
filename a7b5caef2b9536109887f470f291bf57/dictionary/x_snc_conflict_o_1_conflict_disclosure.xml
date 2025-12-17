@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="add49c7f2b5db6109887f470f291bf4f" extends="task" label="Conflict of Interest Disclosure" max_length="40" name="x_snc_conflict_o_1_conflict_disclosure" text_index="true" type="collection">
+        <element attributes="encode_utf8=false" label="Reporting Manager" max_length="32" name="reporting_manager" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Next Review Date" max_length="40" name="next_review_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="Employee Signature Date" max_length="40" name="employee_signature_date" type="glide_date_time"/>
+        <element label="Estimated Value (CAD)" max_length="20" name="estimated_value" type="decimal"/>
+        <element label="Have you received gifts, benefits, or hospitality?" mandatory="true" max_length="40" name="has_gifts_benefits" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Department/Organization" mandatory="true" max_length="200" name="department_organization" type="string"/>
+        <element choice="1" label="Risk Level Assessment" max_length="40" name="risk_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="3" value="critical"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+            </choice>
+        </element>
+        <element choice="1" label="Employee Classification" mandatory="true" max_length="40" name="employee_classification" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Minister's Office Staff" sequence="1" value="minister_staff"/>
+                <element inactive_on_update="false" label="Governor in Council Appointee" sequence="2" value="governor_council"/>
+                <element inactive_on_update="false" label="Parliamentary Secretary Staff" sequence="3" value="parliamentary_secretary"/>
+                <element inactive_on_update="false" label="Public Servant" sequence="0" value="public_servant"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Gifts and Benefits Details" max_length="4000" name="gifts_benefits_details" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Review Comments" max_length="4000" name="review_comments" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Classification/Level" max_length="50" name="classification_level" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Outside Activities Details" max_length="4000" name="outside_activities_details" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Family/Personal Interests Details" max_length="4000" name="family_interests_details" type="string"/>
+        <element attributes="encode_utf8=false" label="Reviewer" max_length="32" name="reviewer" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Previous Employment Details" max_length="4000" name="previous_employment_details" type="string"/>
+        <element label="Are you involved in political activities?" mandatory="true" max_length="40" name="has_political_activities" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Position Title" mandatory="true" max_length="200" name="position_title" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Assets and Liabilities Details" max_length="4000" name="assets_liabilities_details" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Effective Date" mandatory="true" max_length="40" name="effective_date" type="glide_date"/>
+        <element label="Do you have business interests, partnerships, or corporate affiliations?" mandatory="true" max_length="40" name="has_business_interests" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Proposed Mitigation Measures" max_length="4000" name="mitigation_measures" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Business Interests Details" max_length="4000" name="business_interests_details" type="string"/>
+        <element label="Do family members have interests that could create conflicts?" mandatory="true" max_length="40" name="has_family_interests" type="boolean"/>
+        <element choice="1" default="submitted" label="Review Status" max_length="40" name="review_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Mitigation Measures Required" sequence="5" value="mitigation_required"/>
+                <element inactive_on_update="false" label="Under Review" sequence="1" value="under_review"/>
+                <element inactive_on_update="false" label="Additional Information Required" sequence="2" value="additional_info_required"/>
+                <element inactive_on_update="false" label="Approved" sequence="3" value="approved"/>
+                <element inactive_on_update="false" label="Submitted" sequence="0" value="submitted"/>
+                <element inactive_on_update="false" label="Rejected" sequence="4" value="rejected"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Political Activities Details" max_length="4000" name="political_activities_details" type="string"/>
+        <element choice="1" label="Type of Disclosure" mandatory="true" max_length="40" name="disclosure_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Initial Appointment/Assignment" sequence="0" value="initial"/>
+                <element inactive_on_update="false" label="Annual Update" sequence="1" value="annual"/>
+                <element inactive_on_update="false" label="Material Change" sequence="2" value="material_change"/>
+                <element inactive_on_update="false" label="Departure from Position" sequence="3" value="departure"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Financial Interests Details" max_length="4000" name="financial_interests_details" type="string"/>
+        <element label="Do you engage in outside activities (boards, consulting, teaching)?" mandatory="true" max_length="40" name="has_outside_activities" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Employee Number" mandatory="true" max_length="50" name="employee_number" type="string"/>
+        <element label="Do you have assets or liabilities that could create a conflict?" mandatory="true" max_length="40" name="has_assets_liabilities" type="boolean"/>
+        <element label="Could previous employment create conflicts?" mandatory="true" max_length="40" name="has_previous_employment_conflict" type="boolean"/>
+        <element label="I declare that the information provided is true and complete" mandatory="true" max_length="40" name="employee_declaration" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Compliance Notes" max_length="4000" name="compliance_notes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Review Date" max_length="40" name="review_date" type="glide_date_time"/>
+        <element label="Do you have any financial interests that could be affected by government decisio" mandatory="true" max_length="40" name="has_financial_interests" type="boolean"/>
+    </element>
+</database>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideRecord } from '@servicenow/glide';
+
+export function validateDisclosureForm(current, previous) {
+  // Validate mandatory conditional fields based on boolean responses
+  var validationErrors = [];
+
+  // Check financial interests
+  if (current.has_financial_interests == 'true' && gs.nil(current.financial_interests_details)) {
+    validationErrors.push('Financial interests details are required when financial interests are declared.');
+  }
+
+  // Check assets and liabilities
+  if (current.has_assets_liabilities == 'true' && gs.nil(current.assets_liabilities_details)) {
+    validationErrors.push('Assets and liabilities details are required when such interests are declared.');
+  }
+
+  // Check business interests
+  if (current.has_business_interests == 'true' && gs.nil(current.business_interests_details)) {
+    validationErrors.push('Business interests details are required when business interests are declared.');
+  }
+
+  // Check outside activities
+  if (current.has_outside_activities == 'true' && gs.nil(current.outside_activities_details)) {
+    validationErrors.push('Outside activities details are required when such activities are declared.');
+  }
+
+  // Check gifts and benefits
+  if (current.has_gifts_benefits == 'true' && gs.nil(current.gifts_benefits_details)) {
+    validationErrors.push('Gifts and benefits details are required when such benefits are declared.');
+  }
+
+  // Check family interests
+  if (current.has_family_interests == 'true' && gs.nil(current.family_interests_details)) {
+    validationErrors.push('Family interests details are required when family interests are declared.');
+  }
+
+  // Check previous employment
+  if (current.has_previous_employment_conflict == 'true' && gs.nil(current.previous_employment_details)) {
+    validationErrors.push('Previous employment details are required when conflicts are declared.');
+  }
+
+  // Check political activities
+  if (current.has_political_activities == 'true' && gs.nil(current.political_activities_details)) {
+    validationErrors.push('Political activities details are required when such activities are declared.');
+  }
+
+  // Validate employee declaration is checked before submission
+  if (current.review_status == 'submitted' && current.employee_declaration != 'true') {
+    validationErrors.push('Employee declaration must be completed before submission.');
+  }
+
+  // Validate effective date is not in the future
+  if (!gs.nil(current.effective_date)) {
+    var effectiveDate = new GlideDate();
+    effectiveDate.setValue(current.effective_date);
+    var today = new GlideDate();
+    
+    if (effectiveDate.after(today)) {
+      validationErrors.push('Effective date cannot be in the future.');
+    }
+  }
+
+  // If there are validation errors, prevent save and show messages
+  if (validationErrors.length > 0) {
+    for (var i = 0; i < validationErrors.length; i++) {
+      gs.addErrorMessage(validationErrors[i]);
+    }
+    current.setAbortAction(true);
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/src/server/disclosure-validation.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 13:28:38</sys_created_on>
+        <sys_id>eceb8d98dfac42e9bfe1be1b6ff86dac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/src/server/disclosure-validation.js</sys_name>
+        <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+        <sys_update_name>sys_module_eceb8d98dfac42e9bfe1be1b6ff86dac</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 13:28:38</sys_updated_on>
+    </sys_module>
+</record_update>

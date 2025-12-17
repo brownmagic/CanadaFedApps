@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[import { gs, GlideRecord, GlideDateTime } from '@servicenow/glide';
+
+export function processDisclosureSubmission(current, previous) {
+  // Handle workflow state changes
+  
+  // When disclosure is first submitted
+  if (current.review_status == 'submitted' && previous.review_status != 'submitted') {
+    // Set employee signature date if not already set
+    if (gs.nil(current.employee_signature_date)) {
+      var now = new GlideDateTime();
+      current.employee_signature_date = now.getDisplayValue();
+      current.update();
+    }
+    
+    // Send notification to ethics officers
+    sendNotificationToEthicsOfficers(current);
+    
+    // Auto-assign to ethics officer if none assigned
+    if (gs.nil(current.reviewer)) {
+      assignToEthicsOfficer(current);
+    }
+  }
+  
+  // When review status changes to approved
+  if (current.review_status == 'approved' && previous.review_status != 'approved') {
+    // Set review date
+    var reviewDate = new GlideDateTime();
+    current.review_date = reviewDate.getDisplayValue();
+    current.update();
+    
+    // Send approval notification to employee
+    sendApprovalNotification(current);
+    
+    // Close the task
+    current.state = 3; // Closed Complete
+    current.update();
+  }
+  
+  // When additional information is required
+  if (current.review_status == 'additional_info_required' && previous.review_status != 'additional_info_required') {
+    // Send notification to employee requesting more information
+    sendAdditionalInfoRequest(current);
+    
+    // Reopen the task
+    current.state = 2; // Work in Progress
+    current.update();
+  }
+}
+
+function sendNotificationToEthicsOfficers(disclosureRecord) {
+  // Find all ethics officers
+  var ethicsOfficers = new GlideRecord('sys_user_has_role');
+  ethicsOfficers.addQuery('role.name', 'x_snc_conflict_o_1.ethics_officer');
+  ethicsOfficers.query();
+  
+  while (ethicsOfficers.next()) {
+    var user = ethicsOfficers.user.toString();
+    
+    // Send notification
+    gs.eventQueue('x_snc_conflict_o_1.disclosure.submitted', disclosureRecord, user);
+  }
+}
+
+function assignToEthicsOfficer(disclosureRecord) {
+  // Find available ethics officer with least workload
+  var ethicsOfficer = new GlideRecord('sys_user_has_role');
+  ethicsOfficer.addQuery('role.name', 'x_snc_conflict_o_1.ethics_officer');
+  ethicsOfficer.addQuery('user.active', true);
+  ethicsOfficer.orderBy('user.name');
+  ethicsOfficer.query();
+  
+  if (ethicsOfficer.next()) {
+    disclosureRecord.reviewer = ethicsOfficer.user.toString();
+    disclosureRecord.assigned_to = ethicsOfficer.user.toString();
+    disclosureRecord.update();
+  }
+}
+
+function sendApprovalNotification(disclosureRecord) {
+  var employeeId = disclosureRecord.opened_by.toString();
+  gs.eventQueue('x_snc_conflict_o_1.disclosure.approved', disclosureRecord, employeeId);
+}
+
+function sendAdditionalInfoRequest(disclosureRecord) {
+  var employeeId = disclosureRecord.opened_by.toString();
+  gs.eventQueue('x_snc_conflict_o_1.disclosure.additional_info', disclosureRecord, employeeId);
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/src/server/disclosure-workflow.js</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 13:28:38</sys_created_on>
+        <sys_id>6b30590262e24e6eb0769004cb0bf27d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/src/server/disclosure-workflow.js</sys_name>
+        <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+        <sys_update_name>sys_module_6b30590262e24e6eb0769004cb0bf27d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 13:28:38</sys_updated_on>
+    </sys_module>
+</record_update>

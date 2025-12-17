@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>true</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description/>
+        <local_or_existing>Local</local_or_existing>
+        <name>x_snc_conflict_o_1_conflict_disclosure</name>
+        <operation display_value="read">read</operation>
+        <script><![CDATA[
+    // Employees can read their own records
+    if (current.opened_by == gs.getUserID()) {
+      return true;
+    }
+    
+    // Managers can read records of their direct reports
+    if (gs.hasRole('x_snc_conflict_o_1.manager')) {
+      var userGr = new GlideRecord('sys_user');
+      if (userGr.get(current.opened_by)) {
+        if (userGr.manager == gs.getUserID()) {
+          return true;
+        }
+      }
+    }
+    
+    // Ethics officers and admins can read all records
+    if (gs.hasRole('x_snc_conflict_o_1.ethics_officer') || gs.hasRole('x_snc_conflict_o_1.admin')) {
+      return true;
+    }
+    
+    return false;
+  ]]></script>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 13:28:38</sys_created_on>
+        <sys_id>da5ea6573cd0459aa6b79ea69599beba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_conflict_o_1_conflict_disclosure</sys_name>
+        <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+        <sys_update_name>sys_security_acl_da5ea6573cd0459aa6b79ea69599beba</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 13:28:38</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+</record_update>

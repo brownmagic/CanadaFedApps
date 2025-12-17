@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Allows managers to review conflict disclosures for their direct reports</description>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_snc_conflict_o_1.manager</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>manager</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 13:28:39</sys_created_on>
+        <sys_id>7734e7c80045446c843062a953e31b78</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_conflict_o_1.manager</sys_name>
+        <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+        <sys_update_name>sys_user_role_7734e7c80045446c843062a953e31b78</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 13:28:39</sys_updated_on>
+    </sys_user_role>
+</record_update>

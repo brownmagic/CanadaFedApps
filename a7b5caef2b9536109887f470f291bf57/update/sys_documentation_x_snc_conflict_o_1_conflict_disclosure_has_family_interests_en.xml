@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="has_family_interests" label="Do family members have interests that could create conflicts?" language="en" table="x_snc_conflict_o_1_conflict_disclosure">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>has_family_interests</element>
+            <help/>
+            <hint/>
+            <label>Do family members have interests that could create conflicts?</label>
+            <language>en</language>
+            <name>x_snc_conflict_o_1_conflict_disclosure</name>
+            <plural>Do family members have interests that could create conflicts?s</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 13:28:06</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Do family members have interests that could create conflicts?</sys_name>
+            <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_conflict_o_1_conflict_disclosure_has_family_interests_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 13:28:06</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

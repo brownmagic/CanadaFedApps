@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_module">
+    <sys_module action="INSERT_OR_UPDATE">
+        <content><![CDATA[{
+  "name": "x-snc-conflict-o-1",
+  "version": "1.0.0",
+  "description": "[BUILD AGENT GENERATED]:  A comprehensive application for capturing and managing Conflict of Interest disclosures in compliance with Canadian federal government policies. Features include secure form submission, conditional logic, role-based access controls, approval workflows, audit trails, and compliance reporting.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk install",
+    "transform": "now-sdk transform",
+    "types": "now-sdk dependencies"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "4.0.2",
+    "@servicenow/glide": "26.0.1",
+    "eslint": "8.50.0",
+    "@servicenow/eslint-plugin-sdk-app-plugin": "4.0.2"
+  }
+}]]></content>
+        <external_source>false</external_source>
+        <path>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/package.json</path>
+        <sys_class_name>sys_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 13:28:38</sys_created_on>
+        <sys_id>555708098ba442ebb3a009d9ff1ac287</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_conflict_o_1/x-snc-conflict-o-1/1.0.0/package.json</sys_name>
+        <sys_package display_value="Conflict O 1" source="x_snc_conflict_o_1">a7b5caef2b9536109887f470f291bf57</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Conflict O 1">a7b5caef2b9536109887f470f291bf57</sys_scope>
+        <sys_update_name>sys_module_555708098ba442ebb3a009d9ff1ac287</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 13:28:38</sys_updated_on>
+    </sys_module>
+</record_update>
